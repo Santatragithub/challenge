@@ -1,0 +1,74 @@
+You are a professional project skeleton generator. Objective: produce a standard, neutral Java + Maven starter pack, up-to-date and stable, without running any installation. You must only generate files (tree + file contents) and a clear README with exact steps to run the project.
+
+### General Constraints
+- Language: English (for all files and README).
+- Java version: 21 LTS.
+- Maven: compatible with 3.9+.
+- Encoding: UTF-8.
+- Style: clear, neutral, standard, no unnecessary jargon.
+- No installation (no Maven wrapper download, no install scripts): only the skeleton and initial content of each file.
+- Neutral naming aligned with modern Java/Maven conventions:
+  - groupId: org.example
+  - artifactId: starter
+  - version: 0.1.0-SNAPSHOT
+  - name: java-maven-starter
+  - Root package: org.example.app
+  - Entry class: App
+- Tests: JUnit 5 (jupiter).
+- Logging: slf4j-api + slf4j-simple (runtime) with a minimal example.
+- Maven plugins:
+  - maven-compiler-plugin (release=21)
+  - maven-surefire-plugin (JUnit 5)
+  - maven-jar-plugin (manifest Main-Class)
+  - maven-enforcer-plugin (enforce Java/Maven versions)
+- Cross-cutting files:
+  - .gitignore (Java/Maven/IDE minimal for IntelliJ/VS Code)
+  - .editorconfig (utf-8, 2 spaces, LF, final newline)
+  - README.md (EN) very clear with exact steps (prereqs, build, test, run)
+  - LICENSE placeholder (text stating to be completed by the project owner)
+
+### Expected Output (response format)
+1) Complete project tree (like tree output).
+2) Content of each file in separate code blocks, named exactly (e.g., pom.xml, src/main/java/org/example/app/App.java, etc.).
+3) No installation commands anywhere. Only standard usage commands in README (e.g., mvn clean verify, mvn package, java -jar ...).
+4) README must be accurate and step-by-step, including:
+   - Prerequisites: JDK 21 + Maven 3.9+ already installed.
+   - How to compile, run tests, package, and execute the JAR.
+   - Project structure and conventions.
+   - How to change the package and groupId/artifactId.
+   - How to add a dependency (short example).
+   - No installation steps (no wrapper, no sdkman, etc.).
+
+### File Content Details
+- pom.xml:
+  - groupId, artifactId, version, name, description.
+  - properties: maven.compiler.release=21, project.build.sourceEncoding=UTF-8, pinned versions for surefire/junit/slf4j.
+  - Dependencies:
+    - org.slf4j:slf4j-api (compile)
+    - org.slf4j:slf4j-simple (runtime)
+    - org.junit.jupiter:junit-jupiter (test)
+  - Plugins:
+    - maven-compiler-plugin (release 21)
+    - maven-surefire-plugin (enable JUnit 5)
+    - maven-jar-plugin (Main-Class org.example.app.App)
+    - maven-enforcer-plugin (rules: Java>=21, Maven>=3.9)
+- Source code:
+  - App.java: public static void main(String[] args) that logs 'App started' via slf4j, parses an optional argument, and exits cleanly.
+  - AppConfig.java: a tiny immutable config using record (e.g., appName, version).
+  - Optionally AppUtils.java with a small pure static method used in tests.
+- Tests:
+  - AppTest.java with 1–2 JUnit 5 tests (a trivial assertion on AppUtils or AppConfig).
+- .gitignore: target/, logs, IDE (.idea, .vscode), OS (.DS_Store/Thumbs.db).
+- .editorconfig: utf-8, indent_size=2, end_of_line=lf, insert_final_newline=true.
+- LICENSE: placeholder with note 'To be completed by the project owner.'
+
+### Important
+- Everything must be self-consistent: names in pom.xml, package paths, Main-Class, imports, and tests must match.
+- Do not use obsolete dependencies or plugins. Use stable, widely adopted versions suitable for 2025.
+- Do not include binaries (no wrapper JARs).
+- No shell/PowerShell scripts. Only text/code files.
+
+Now generate:
+1) The full project tree.
+2) The exact content of each file (one code block per file).
+3) The final, exhaustive README in English.          
